@@ -1,0 +1,8 @@
+{
+  "frames": [
+    {"frame_id":"o1","timestamp_s":0,"description":"Driveway and gate are clear.","telemetry":{"location":"yard","altitude_m":30},"observations":[]},
+    {"frame_id":"o2","timestamp_s":30,"description":"A person walks through the main gate.","telemetry":{"location":"main_gate","altitude_m":30},"observations":[{"object_type":"person","zone":"main_gate","activity":"walking","entity_hint":"visitor_1"}]},
+    {"frame_id":"o3","timestamp_s":60,"description":"The person continues into the driveway.","telemetry":{"location":"driveway","altitude_m":30},"observations":[{"object_type":"person","zone":"driveway","activity":"walking","entity_hint":"visitor_1"}]},
+    {"frame_id":"o4","timestamp_s":90,"description":"The driveway is clear again.","telemetry":{"location":"driveway","altitude_m":30},"observations":[]}
+  ]
+}

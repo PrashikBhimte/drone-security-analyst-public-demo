@@ -1,0 +1,9 @@
+[
+  {"name":"normal","frames":[["n1",0,"person","main_gate","p1"],["n2",30,"person","yard","p1"],["n3",120,null,null,null]],"visits":1,"events":[["entered",0],["exited_zone",30],["entered",30],["exited",120]],"alerts":[]},
+  {"name":"vehicle_returns","frames":[["v1",0,"car","driveway","car1"],["v2",10,"car","driveway","car1"],["v3",100,null,null,null],["v4",200,"car","driveway","car1"],["v5",300,null,null,null]],"visits":2,"events":[["entered",0],["exited",100],["entered",200],["returned",200],["exited",300]],"alerts":[]},
+  {"name":"brief_person","frames":[["b1",0,"person","main_gate","p2"],["b2",20,null,null,null],["b3",100,null,null,null]],"visits":1,"events":[["entered",0],["exited",100]],"alerts":[]},
+  {"name":"loitering","frames":[["l1",0,"person","main_gate","p3"],["l2",60,"person","main_gate","p3"],["l3",120,"person","main_gate","p3"],["l4",180,"person","main_gate","p3"]],"visits":1,"events":[["entered",0]],"alerts":[["gate_loiter",120]]},
+  {"name":"missing_observation","frames":[["m1",0,"person","main_gate","p4"],["m2",40,null,null,null],["m3",70,"person","main_gate","p4"],["m4",130,"person","main_gate","p4"]],"visits":1,"events":[["entered",0]],"alerts":[["gate_loiter",130]]},
+  {"name":"midnight_intrusion","frames":[["i1",86390,"person","garage","p5"],["i2",86410,"person","garage","p5"],["i3",86430,"person","garage","p5"]],"visits":1,"events":[["entered",86390]],"alerts":[["restricted_intrusion",86390]]},
+  {"name":"long_occlusion","frames":[["x1",0,"person","main_gate","p6"],["x2",100,null,null,null],["x3",130,"person","main_gate","p6"]],"visits":1,"events":[["entered",0]],"alerts":[["gate_loiter",130]]}
+]

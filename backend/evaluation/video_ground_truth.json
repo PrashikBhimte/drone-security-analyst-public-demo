@@ -1,0 +1,182 @@
+[
+  {
+    "frame_id": "driveway_entry_0000",
+    "person": null,
+    "vehicle": true,
+    "note": "Manual contact-sheet label; tiny people in driveway-entry excluded as ambiguous"
+  },
+  {
+    "frame_id": "driveway_entry_0008",
+    "person": null,
+    "vehicle": true,
+    "note": "Manual contact-sheet label; tiny people in driveway-entry excluded as ambiguous"
+  },
+  {
+    "frame_id": "driveway_entry_0016",
+    "person": null,
+    "vehicle": true,
+    "note": "Manual contact-sheet label; tiny people in driveway-entry excluded as ambiguous"
+  },
+  {
+    "frame_id": "driveway_entry_0024",
+    "person": null,
+    "vehicle": true,
+    "note": "Manual contact-sheet label; tiny people in driveway-entry excluded as ambiguous"
+  },
+  {
+    "frame_id": "driveway_entry_0032",
+    "person": null,
+    "vehicle": true,
+    "note": "Manual contact-sheet label; tiny people in driveway-entry excluded as ambiguous"
+  },
+  {
+    "frame_id": "driveway_entry_0040",
+    "person": null,
+    "vehicle": true,
+    "note": "Manual contact-sheet label; tiny people in driveway-entry excluded as ambiguous"
+  },
+  {
+    "frame_id": "driveway_overview_0000",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "driveway_overview_0006",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "driveway_overview_0011",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "driveway_overview_0017",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "driveway_overview_0022",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "driveway_overview_0028",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "people_walk_0000",
+    "person": true,
+    "vehicle": false,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "people_walk_0003",
+    "person": true,
+    "vehicle": false,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "people_walk_0005",
+    "person": true,
+    "vehicle": false,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "people_walk_0008",
+    "person": true,
+    "vehicle": false,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "people_walk_0011",
+    "person": true,
+    "vehicle": false,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "people_walk_0013",
+    "person": true,
+    "vehicle": false,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "parked_car_0000",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "parked_car_0003",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "parked_car_0007",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "parked_car_0010",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "parked_car_0014",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "parked_car_0017",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label"
+  },
+  {
+    "frame_id": "clear_car_0000",
+    "person": false,
+    "vehicle": false,
+    "note": "Manual contact-sheet label; street-level diagnostic, not drone footage"
+  },
+  {
+    "frame_id": "clear_car_0002",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label; street-level diagnostic, not drone footage"
+  },
+  {
+    "frame_id": "clear_car_0004",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label; street-level diagnostic, not drone footage"
+  },
+  {
+    "frame_id": "clear_car_0006",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label; street-level diagnostic, not drone footage"
+  },
+  {
+    "frame_id": "clear_car_0007",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label; street-level diagnostic, not drone footage"
+  },
+  {
+    "frame_id": "clear_car_0009",
+    "person": false,
+    "vehicle": true,
+    "note": "Manual contact-sheet label; street-level diagnostic, not drone footage"
+  }
+]

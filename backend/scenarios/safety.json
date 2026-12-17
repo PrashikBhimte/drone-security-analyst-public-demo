@@ -1,0 +1,8 @@
+{
+  "frames": [
+    {"frame_id":"t1","timestamp_s":0,"description":"Drone watches an empty yard.","telemetry":{"location":"yard","altitude_m":40},"observations":[]},
+    {"frame_id":"t2","timestamp_s":10,"description":"Drone rises above its configured altitude.","telemetry":{"location":"yard","altitude_m":65},"observations":[]},
+    {"frame_id":"t3","timestamp_s":20,"description":"Drone remains above its configured altitude.","telemetry":{"location":"yard","altitude_m":68},"observations":[]},
+    {"frame_id":"t4","timestamp_s":30,"description":"Drone returns to normal altitude.","telemetry":{"location":"yard","altitude_m":40},"observations":[]}
+  ]
+}

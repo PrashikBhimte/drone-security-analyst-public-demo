@@ -1,0 +1,8 @@
+{
+  "frames": [
+    {"frame_id":"s1","timestamp_s":0,"description":"A person stands at the main gate.","telemetry":{"location":"main_gate","altitude_m":25},"observations":[{"object_type":"person","zone":"main_gate","activity":"standing","entity_hint":"person_1"}]},
+    {"frame_id":"s2","timestamp_s":60,"description":"The same person remains at the gate.","telemetry":{"location":"main_gate","altitude_m":25},"observations":[{"object_type":"person","zone":"main_gate","activity":"standing","entity_hint":"person_1"}]},
+    {"frame_id":"s3","timestamp_s":120,"description":"The person is still near the gate.","telemetry":{"location":"main_gate","altitude_m":25},"observations":[{"object_type":"person","zone":"main_gate","activity":"standing","entity_hint":"person_1"}]},
+    {"frame_id":"s4","timestamp_s":150,"description":"The person walks away from the gate.","telemetry":{"location":"yard","altitude_m":25},"observations":[{"object_type":"person","zone":"yard","activity":"walking","entity_hint":"person_1"}]}
+  ]
+}
