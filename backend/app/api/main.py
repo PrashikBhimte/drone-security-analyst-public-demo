@@ -6,6 +6,9 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import time
+from collections import deque
+from threading import Lock
 from typing import Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
@@ -18,14 +21,33 @@ from app.domain.models import Frame, Observation
 from app.domain.pipeline import Rules, process
 from app.ingest.scenarios import SCENARIO_DIR, load_scenario
 from app.ingest.video import MANIFEST, ROOT, load_video_frames
+from app.ingest.preprocessed import list_replays, load_replay
 from app.inference.detector import HogPersonDetector, YoloXDetector
 from app.persistence.store import ConflictError, Store, owner_from_token
+from app.analyst.service import answer as analyst_answer, summarize as analyst_summarize
 
 app = FastAPI(title="Drone Security Analyst API")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"] +
                    [origin.strip() for origin in os.getenv("FRONTEND_ORIGINS", "").split(",") if origin.strip()],
                    allow_methods=["GET", "POST"], allow_headers=["X-Session-Token", "Content-Type"])
 store = Store()
+_analyst_calls = {}
+_analyst_lock = Lock()
+
+
+def _limit_analyst(session: str):
+    now = time.monotonic()
+    with _analyst_lock:
+        if len(_analyst_calls) > 1000:
+            for key in list(_analyst_calls)[:200]:
+                if not _analyst_calls[key] or now - _analyst_calls[key][-1] > 600:
+                    del _analyst_calls[key]
+        recent = _analyst_calls.setdefault(session, deque())
+        while recent and now - recent[0] > 600:
+            recent.popleft()
+        if len(recent) >= 20:
+            raise HTTPException(429, "Analyst request limit reached; retry in ten minutes")
+        recent.append(now)
 
 
 @app.middleware("http")
@@ -92,6 +114,18 @@ class VideoInput(BaseModel):
     sample_interval_s: int = Field(default=2, ge=1, le=10)
 
 
+class AnalystTurn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    role: Literal["user", "model"]
+    text: str = Field(min_length=1, max_length=1000)
+
+
+class AnalystQuestion(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    question: str = Field(min_length=3, max_length=1000)
+    history: list[AnalystTurn] = Field(default_factory=list, max_length=4)
+
+
 def _run(frames: tuple[Frame, ...], session: str, source_type: str, source_name: str, model: str | None = None):
     fingerprint = json.dumps({"owner": session, "source_type": source_type, "source_name": source_name,
                               "model": model, "frames": [asdict(f) for f in frames],
@@ -153,6 +187,20 @@ def videos():
                        "telemetry_provenance": item.get("telemetry", {}).get("kind", "unknown")}
                       for name, item in sources.items()],
             "yolox_available": (ROOT / "models" / "yolox_s_opencv.onnx").is_file()}
+
+
+@app.get("/replays")
+def replays():
+    return {"items": list_replays()}
+
+
+@app.post("/runs/replay/{name}")
+def start_replay(name: str, session: str = Depends(owner)):
+    try:
+        sampled, package = load_replay(name)
+    except FileNotFoundError as exc:
+        raise HTTPException(404, "Preprocessed replay unavailable") from exc
+    return _run(sampled, session, "preprocessed_video", name, package["model_version"])
 
 
 @app.post("/runs/scenario/{name}")
@@ -259,7 +307,9 @@ def frame_detail(run_id: str, frame_id: str, session: str = Depends(owner)):
         observations.append({"object_type": item[0], "zone": item[1], "activity": item[2],
                              "entity_hint": item[3], "association_status": item[4],
                              "bbox": box, "confidence": item[6]})
+    replay_image = indexed.get("image_path") if indexed.get("source") == "preprocessed_video_detection" else None
     return {**indexed, "telemetry": telemetry, "observations": observations,
+            "image_url": replay_image if replay_image and replay_image.startswith("/replay/") else None,
             "image_available": bool(indexed.get("image_path") and Path(indexed["image_path"]).is_file())}
 
 
@@ -316,9 +366,29 @@ def summary(run_id: str, session: str = Depends(owner)):
             "events": len(result.get("events", [])), "alerts": len(result.get("alerts", []))}
 
 
+@app.post("/runs/{run_id}/analyst/ask")
+def analyst_ask(run_id: str, payload: AnalystQuestion, session: str = Depends(owner)):
+    run = _get(run_id, session)
+    if run["status"] != "completed":
+        raise HTTPException(409, "Analysis requires a completed run")
+    _limit_analyst(session)
+    def detail(frame_id):
+        return frame_detail(run_id, frame_id, session)
+    return analyst_answer(run, detail, payload.question, [t.model_dump() for t in payload.history])
+
+
+@app.get("/runs/{run_id}/analyst/summary")
+def analyst_summary(run_id: str, session: str = Depends(owner)):
+    run = _get(run_id, session)
+    if run["status"] != "completed":
+        raise HTTPException(409, "Analysis requires a completed run")
+    return analyst_summarize(run, lambda frame_id: frame_detail(run_id, frame_id, session))
+
+
 @app.get("/evaluation")
 def evaluation():
     from evaluation.compare import fair_stateless, score, stateless
+    from evaluation.report import investigation_report
     path = Path(__file__).resolve().parents[2] / "evaluation" / "cases.json"
     cases = json.loads(path.read_text(encoding="utf-8"))
     naive, naive_failures = score(cases, stateless)
@@ -328,4 +398,6 @@ def evaluation():
             "naive": naive, "naive_failures": naive_failures,
             "fair_stateless": fair, "fair_failures": fair_failures,
             "stateful": stateful, "stateful_failures": stateful_failures,
-            "video": json.loads((path.parent / "video_metrics.json").read_text(encoding="utf-8"))}
+            "video": json.loads((path.parent / "video_metrics.json").read_text(encoding="utf-8")),
+            "investigation": investigation_report(path.parent),
+            "scale": json.loads((path.parent / "scale_results.json").read_text(encoding="utf-8"))}

@@ -4,6 +4,14 @@
 
 Deliver a publicly accessible security analyst demo that processes timestamped simulated frames and telemetry, indexes frames, tracks context across time, and produces evidence-backed security and safety alerts. Add short video upload and timed stream replay through the same observation pipeline. The dashboard, summary, and evidence queries support reviewer inspection.
 
+## Compact feature specification
+
+**Property-owner value:** Turn repeated property observations into a searchable record of what happened, with timely security and drone-safety recommendations that a person can verify against cited evidence.
+
+1. **Index and retrieve:** Every accepted frame records a run-scoped ID, timestamp, provenance, telemetry status, and structured observations; a reviewer can filter a completed run by time, object class, and zone and open the matching frame.
+2. **Reason across time:** On the authored guided scenario, repeated sightings before a positive exit count as one vehicle visit; the confirmed exit and later return count as a second visit. Missing detections alone never confirm an exit.
+3. **Explain alerts:** A sustained gate presence triggers one deterministic loitering alert at the configured duration, with severity, rule version, timestamp, recommended human action, evidence status, and clickable supporting frame IDs; repeated frames do not duplicate the ongoing alert.
+
 ## Architecture
 
 React dashboard (Vercel) -> FastAPI (free Python host) -> Supabase Postgres. FastAPI receives run requests, validates and orders inputs, converts scenario descriptions or sampled video frames into observations, updates tracks and events, evaluates deterministic rules, and stores frames, observations, events, and alerts. React reads results and shows supporting evidence. Optional AI prose consumes indexed facts and has a deterministic fallback. Model inference is an adapter; the checkpoint and host remain undecided until benchmarking.

@@ -1,0 +1,48 @@
+{
+  "environment": "local CPU and SQLite; no decoder, detector, PostgreSQL, network or cold start",
+  "repetitions_per_query": 100,
+  "results": [
+    {
+      "frames": 100,
+      "observations": 10,
+      "process_s": 0.0048,
+      "persist_s": 0.022,
+      "query_median_ms": {
+        "time": 0.4157,
+        "object_zone": 0.4211
+      },
+      "query_result_counts": {
+        "time": 50,
+        "object_zone": 10
+      }
+    },
+    {
+      "frames": 500,
+      "observations": 50,
+      "process_s": 0.0256,
+      "persist_s": 0.0425,
+      "query_median_ms": {
+        "time": 0.4164,
+        "object_zone": 0.5872
+      },
+      "query_result_counts": {
+        "time": 50,
+        "object_zone": 50
+      }
+    },
+    {
+      "frames": 2000,
+      "observations": 200,
+      "process_s": 0.1029,
+      "persist_s": 0.1242,
+      "query_median_ms": {
+        "time": 0.4563,
+        "object_zone": 0.7411
+      },
+      "query_result_counts": {
+        "time": 50,
+        "object_zone": 50
+      }
+    }
+  ]
+}

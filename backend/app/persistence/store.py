@@ -22,7 +22,7 @@ def load_local_env(path: Path = ROOT / "backend" / ".env") -> None:
             continue
         key, value = line.split("=", 1)
         key = key.strip()
-        if key in {"DATABASE_URL", "LLM_API_KEY", "FRONTEND_ORIGINS"} and key not in os.environ:
+        if key in {"DATABASE_URL", "LLM_API_KEY", "LLM_MODEL", "FRONTEND_ORIGINS"} and key not in os.environ:
             value = value.strip()
             if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
                 value = value[1:-1]
@@ -54,9 +54,13 @@ class Store:
             with psycopg.connect(self.database_url) as db:
                 yield db
         else:
-            with sqlite3.connect(self.sqlite_path) as db:
-                db.execute("PRAGMA foreign_keys=ON")
-                yield db
+            db = sqlite3.connect(self.sqlite_path)
+            try:
+                with db:
+                    db.execute("PRAGMA foreign_keys=ON")
+                    yield db
+            finally:
+                db.close()
 
     def _init_sqlite(self):
         with self.connect() as db:

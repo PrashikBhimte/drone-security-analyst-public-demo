@@ -1,0 +1,604 @@
+{
+  "name": "people_walk",
+  "source_type": "preprocessed_video",
+  "source_url": "https://www.pexels.com/video/a-drone-footage-of-a-man-and-woman-walking-on-the-road-8865361/",
+  "license_url": "https://www.pexels.com/license/",
+  "creator": "MART PRODUCTION",
+  "source_sha256": "91318525df8148d954bb32a25dc2e9af052284ad631c64f07cc3c585cad1f1f4",
+  "model_version": "opencv_zoo_yolox_s_2022nov",
+  "sampling_interval_s": 1,
+  "zone_basis": "image_space_demo",
+  "telemetry_provenance": "simulated",
+  "frames": [
+    {
+      "frame_id": "people_walk_0000",
+      "timestamp_s": 0,
+      "image_url": "/replay/people_walk/0000.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 0,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.5464306473731995,
+            0.6077057123184204,
+            0.5773093700408936,
+            0.7307491898536682
+          ],
+          "confidence": 0.7832402586936951
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0001",
+      "timestamp_s": 1,
+      "image_url": "/replay/people_walk/0001.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 1,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.5680020451545715,
+            0.6183769702911377,
+            0.5913278460502625,
+            0.746063768863678
+          ],
+          "confidence": 0.7436654567718506
+        },
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.5751016139984131,
+            0.6171170473098755,
+            0.6017751693725586,
+            0.7450629472732544
+          ],
+          "confidence": 0.67148756980896
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0002",
+      "timestamp_s": 2,
+      "image_url": "/replay/people_walk/0002.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 2,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.550999641418457,
+            0.6227816939353943,
+            0.5756078362464905,
+            0.751561164855957
+          ],
+          "confidence": 0.7595770955085754
+        },
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.5735929608345032,
+            0.6289166212081909,
+            0.5942345261573792,
+            0.7417036294937134
+          ],
+          "confidence": 0.6741734147071838
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0003",
+      "timestamp_s": 3,
+      "image_url": "/replay/people_walk/0003.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 3,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.553521454334259,
+            0.6343161463737488,
+            0.5765990018844604,
+            0.7546418905258179
+          ],
+          "confidence": 0.8486829996109009
+        },
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.5275582075119019,
+            0.6245501041412354,
+            0.5543552041053772,
+            0.7669343948364258
+          ],
+          "confidence": 0.8291729688644409
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0004",
+      "timestamp_s": 4,
+      "image_url": "/replay/people_walk/0004.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 4,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.5236451029777527,
+            0.6363633275032043,
+            0.5516023635864258,
+            0.7808701395988464
+          ],
+          "confidence": 0.8694106340408325
+        },
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.5498244762420654,
+            0.6467016935348511,
+            0.5724166631698608,
+            0.7681523561477661
+          ],
+          "confidence": 0.8160409331321716
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0005",
+      "timestamp_s": 5,
+      "image_url": "/replay/people_walk/0005.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 5,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.5167913436889648,
+            0.6423970460891724,
+            0.550315260887146,
+            0.7882605791091919
+          ],
+          "confidence": 0.8489320874214172
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0006",
+      "timestamp_s": 6,
+      "image_url": "/replay/people_walk/0006.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 6,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.5233341455459595,
+            0.6516846418380737,
+            0.5539775490760803,
+            0.8028618693351746
+          ],
+          "confidence": 0.830154299736023
+        },
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.4817269742488861,
+            0.6571184992790222,
+            0.5128907561302185,
+            0.79095858335495
+          ],
+          "confidence": 0.8088135123252869
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0007",
+      "timestamp_s": 7,
+      "image_url": "/replay/people_walk/0007.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 7,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.47374171018600464,
+            0.668167233467102,
+            0.5023443698883057,
+            0.8064559102058411
+          ],
+          "confidence": 0.8515526056289673
+        },
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.5235806703567505,
+            0.6564509272575378,
+            0.5552101135253906,
+            0.8113638758659363
+          ],
+          "confidence": 0.8489763736724854
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0008",
+      "timestamp_s": 8,
+      "image_url": "/replay/people_walk/0008.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 8,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.5015583038330078,
+            0.6700180172920227,
+            0.5340550541877747,
+            0.8255589604377747
+          ],
+          "confidence": 0.8677273988723755
+        },
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.46521490812301636,
+            0.6816301345825195,
+            0.4947362542152405,
+            0.8189875483512878
+          ],
+          "confidence": 0.8488985896110535
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0009",
+      "timestamp_s": 9,
+      "image_url": "/replay/people_walk/0009.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 9,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.4882949888706207,
+            0.6644452214241028,
+            0.5190989375114441,
+            0.8318607807159424
+          ],
+          "confidence": 0.8968971967697144
+        },
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.458784818649292,
+            0.6808801889419556,
+            0.4861699044704437,
+            0.8265148401260376
+          ],
+          "confidence": 0.8428636789321899
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0010",
+      "timestamp_s": 10,
+      "image_url": "/replay/people_walk/0010.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 10,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.46817922592163086,
+            0.6737925410270691,
+            0.5010443925857544,
+            0.838701605796814
+          ],
+          "confidence": 0.864311158657074
+        },
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.44110530614852905,
+            0.6843596696853638,
+            0.46632665395736694,
+            0.835483193397522
+          ],
+          "confidence": 0.8575384616851807
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0011",
+      "timestamp_s": 11,
+      "image_url": "/replay/people_walk/0011.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 11,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.45494046807289124,
+            0.6771888732910156,
+            0.4855669438838959,
+            0.8451659083366394
+          ],
+          "confidence": 0.8573790788650513
+        },
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.41878780722618103,
+            0.6898905634880066,
+            0.4552878737449646,
+            0.8445414304733276
+          ],
+          "confidence": 0.8359707593917847
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0012",
+      "timestamp_s": 12,
+      "image_url": "/replay/people_walk/0012.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 12,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.40833401679992676,
+            0.690540611743927,
+            0.44402846693992615,
+            0.8419034481048584
+          ],
+          "confidence": 0.8507969379425049
+        },
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.44522351026535034,
+            0.6841484904289246,
+            0.47808966040611267,
+            0.8483484983444214
+          ],
+          "confidence": 0.8435157537460327
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0013",
+      "timestamp_s": 13,
+      "image_url": "/replay/people_walk/0013.jpg",
+      "description": "Sampled aerial video frame with unverified detector predictions",
+      "visibility": "unknown",
+      "telemetry": {
+        "kind": "simulated",
+        "location": "yard",
+        "altitude_m": 30,
+        "gps_available": false,
+        "video_offset_s": 13,
+        "model_version": "opencv_zoo_yolox_s_2022nov",
+        "zone_basis": "image_space_demo"
+      },
+      "observations": [
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.4469112753868103,
+            0.6786372661590576,
+            0.4830196499824524,
+            0.8442185521125793
+          ],
+          "confidence": 0.8637378215789795
+        },
+        {
+          "object_type": "person",
+          "zone": "yard",
+          "activity": "present",
+          "entity_hint": null,
+          "bbox": [
+            0.41326770186424255,
+            0.6866495609283447,
+            0.45073556900024414,
+            0.8402597904205322
+          ],
+          "confidence": 0.8463106155395508
+        }
+      ]
+    }
+  ]
+}

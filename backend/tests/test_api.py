@@ -55,6 +55,13 @@ class ApiTests(unittest.TestCase):
                 self.assertEqual(call("/evaluation")["scenario_cases"], 7)
                 self.assertIn("guided_demo", call("/scenarios")["items"])
                 self.assertIn("items", call("/videos"))
+                self.assertEqual(call("/replays")["items"][0]["name"], "people_walk")
+                replay_id = call("/runs/replay/people_walk", "POST")["run_id"]
+                replay = call(f"/runs/{replay_id}/results")["result"]
+                self.assertEqual(len(replay["frames"]), 14)
+                self.assertEqual(replay["alerts"], [])
+                replay_frame = call(f"/runs/{replay_id}/frames/people_walk_0000")
+                self.assertTrue(replay_frame["image_url"].startswith("/replay/people_walk/"))
                 frame = call(f"/runs/{run_id}/frames/s3")
                 self.assertEqual(frame["observations"][0]["object_type"], "person")
                 self.assertEqual(frame["telemetry"]["location"], "main_gate")
@@ -68,6 +75,15 @@ class ApiTests(unittest.TestCase):
                 guided = call(f"/runs/{guided_id}/results")["result"]
                 self.assertEqual(next(t["visit_count"] for t in guided["tracks"] if t["key"] == "vehicle_demo"), 2)
                 self.assertEqual(guided["alerts"][0]["rule_id"], "gate_loiter")
+                analyst_summary = call(f"/runs/{guided_id}/analyst/summary")
+                self.assertIn("6 frames", analyst_summary["answer"])
+                analyst = call(f"/runs/{guided_id}/analyst/ask", "POST", payload={"question": "Why the alert?"})
+                self.assertEqual(analyst["mode"], "deterministic_fallback")
+                self.assertIn("frame:d6", analyst["citations"])
+                with self.assertRaises(HTTPError) as hidden_analyst:
+                    call(f"/runs/{guided_id}/analyst/summary", token="another-session-secret-456")
+                self.assertEqual(hidden_analyst.exception.code, 404)
+                hidden_analyst.exception.close()
                 custom = {"frames": [{"frame_id": "c1", "timestamp_s": 0,
                                       "telemetry": {"battery_pct": 5}, "observations": []}]}
                 custom_id = call("/runs/custom", "POST", payload=custom)["run_id"]
