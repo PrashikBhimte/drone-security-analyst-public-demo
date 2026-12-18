@@ -36,3 +36,6 @@
 .stream-status span { color: #a7b3c3; }
 .stream-new { border-left: 3px solid #57c6b5; padding: 9px 12px; background: rgba(87,198,181,.08); }
 .stream-new.alert { border-left-color: #edac58; background: rgba(237,172,88,.09); }
+/* Keep long frame strips and wide source images inside the analysis column on narrow screens. */
+.analysis-grid > *, .analysis-side > * { min-width: 0; }
+@media(max-width:1150px){.analysis-grid,.analysis-side{grid-template-columns:minmax(0,1fr)}}
