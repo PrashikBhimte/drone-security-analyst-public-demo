@@ -48,17 +48,21 @@ class YoloXDetector:
     classes = {0: "person", 2: "car", 3: "motorcycle", 5: "bus", 7: "truck"}
 
     def __init__(self, model_path: str | Path, *, confidence: float = 0.35,
-                 zones: dict[str, list[list[float]]] | None = None) -> None:
+                 zones: dict[str, list[list[float]]] | None = None,
+                 input_size: int = 640) -> None:
         if not 0 < confidence < 1:
             raise ValueError("Confidence threshold must be in (0,1)")
+        if input_size not in (640, 960):
+            raise ValueError("Only verified 640 and 960 pixel YOLOX inputs are supported")
         self.net = cv2.dnn.readNet(str(model_path))
         self.net.setPreferableBackend(cv2.dnn.DNN_BACKEND_OPENCV)
         self.net.setPreferableTarget(cv2.dnn.DNN_TARGET_CPU)
         self.confidence = confidence
+        self.input_size = input_size
         self.zones = zones or {}
         grids, strides = [], []
         for stride in (8, 16, 32):
-            yy, xx = np.meshgrid(np.arange(640 // stride), np.arange(640 // stride))
+            yy, xx = np.meshgrid(np.arange(input_size // stride), np.arange(input_size // stride))
             grid = np.stack((yy, xx), 2).reshape(-1, 2)
             grids.append(grid)
             strides.append(np.full((len(grid), 1), stride))
@@ -72,10 +76,11 @@ class YoloXDetector:
         if image is None:
             raise ValueError(f"Cannot read {frame.image_path}")
         height, width = image.shape[:2]
-        ratio = min(640 / height, 640 / width)
+        size = self.input_size
+        ratio = min(size / height, size / width)
         resized = cv2.resize(cv2.cvtColor(image, cv2.COLOR_BGR2RGB),
                              (int(width * ratio), int(height * ratio))).astype(np.float32)
-        padded = np.full((640, 640, 3), 114, np.float32)
+        padded = np.full((size, size, 3), 114, np.float32)
         padded[:resized.shape[0], :resized.shape[1]] = resized
         self.net.setInput(np.transpose(padded, (2, 0, 1))[None])
         output = self.net.forward()[0].copy()

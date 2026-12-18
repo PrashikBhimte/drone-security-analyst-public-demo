@@ -1,6 +1,6 @@
 # Drone Security Analyst Agent
 
-Prototype plan: process simulated frames and telemetry, index evidence, derive contextual events and alerts, and show them in a React dashboard. Planned video upload and timed stream replay share the same observation pipeline. See [PLAN.md](PLAN.md) and [ENGINEERING_LOG.md](ENGINEERING_LOG.md).
+The prototype processes authored frames and telemetry, indexes evidence, derives contextual events and alerts, and shows them in a React dashboard. It supports both complete batch runs and bounded incremental simulated streams through the same reasoning engine. Public video upload and a real drone connection are not implemented. See [PLAN.md](PLAN.md) and [ENGINEERING_LOG.md](ENGINEERING_LOG.md).
 
 ## Repository layout
 
@@ -60,6 +60,8 @@ cd backend
 
 The pipeline remains callable in memory. The API stores complete results and normalized frames, observations, entities, events, alerts, and evidence in one transaction. Failed validation runs have `failed` status and no partial evidence.
 
+The optional **incremental simulated stream** uses the same deterministic processor on each received prefix. In Overview, choose an authored scenario and replay interval, create a stream, then use Start/resume, Pause, Step, or Stop in Analysis. The security scenario emits its alert at frame `s3` before final frame `s4`. `POST /streams` creates a run; `GET /stream-scenarios/{name}/frames` supplies the authored feed; `POST /streams/{run_id}/frames` accepts one `FrameInput`; `POST /streams/{run_id}/complete` and `/cancel` end it. Cancelled and restart-interrupted runs retain evidence with a distinct error reason. Pause controls only the browser's request schedule; the backend does not resume a stream after a restart. This is simulated incremental ingestion, not a real drone or live video connection.
+
 With backend dependencies installed, sample either ignored local video and inspect the pipeline result:
 
 ```powershell
@@ -77,7 +79,7 @@ cd backend
 .\.venv\Scripts\python.exe run_video.py driveway_entry --detect-people
 ```
 
-Its output is preliminary and does not detect vehicles. The contextual engine now runs deterministic visit, loitering, restricted-zone, altitude, and battery rules over observations. It uses seconds since run start so midnight does not reset durations. No API or dashboard is present yet.
+Its output is preliminary and does not detect vehicles. The contextual engine runs deterministic visit, loitering, restricted-zone, altitude, and battery rules over observations. It uses seconds since run start so midnight does not reset durations. The API and dashboard are described above.
 
 For local person and vehicle inference, download the Apache-2.0 OpenCV Zoo YOLOX-S checkpoint into the ignored `models/` directory:
 
@@ -110,13 +112,13 @@ cd backend
 
 Expected outcomes are in `backend/evaluation/cases.json`; measured results and limitations are recorded in `ENGINEERING_LOG.md`.
 
-## Deployment target
+## Deployment and release verification
 
 React static site on Vercel; FastAPI on a free Python service; Supabase Postgres for persistent results. Keep credentials in host environment settings and local `.env`, never in Git. Deployment instructions will be added after the first working vertical slice.
 
 The deployable baseline uses the guided scenario and custom input. Ignored local videos and model weights are not available to cloud hosts; live inference remains unavailable there. One small preprocessed video replay is packaged without a model checkpoint or source MP4. `render.yaml` defines a free FastAPI web service; configure `DATABASE_URL` and `FRONTEND_ORIGINS` as private Render environment variables. Deploy `frontend/` as a Vercel Vite project with `VITE_API_BASE_URL` set to the public API origin. Set its root directory to `frontend` and output directory to `dist`.
 
-After deployment, verify the public API `/ready` returns `supabase_postgres`, then open the Vercel site and run the guided scenario, open its alert evidence, search frames, and submit a custom scenario. Free Render services can sleep after inactivity; rehearse a cold start before sharing the link. No Git push or public deployment is performed by these configuration files alone.
+After deployment, verify the public API `/ready` returns `supabase_postgres`, then open the Vercel site in a fresh session and run the guided scenario, open its alert evidence, search frames, and submit a custom scenario. Free Render services can sleep after inactivity; rehearse a cold start before sharing the link. Check the summary's `mode` field separately from the follow-up answer's `mode`: a deterministic fallback is useful but is not a successful provider response. Production release snapshots are published through the sanitized public mirror; keep source material, local credentials, clips, model weights, and local databases out of it.
 
 ## Evidence analyst
 

@@ -1,0 +1,90 @@
+{
+  "evaluation_set": "original_30_frame_tuning_set",
+  "matching": "frame-level class-group presence; no box matching",
+  "results": [
+    {
+      "name": "full_640_original",
+      "input_size": 640,
+      "threshold": 0.35,
+      "tiled": false,
+      "load_s": 0.331,
+      "mean_frame_s": 1.177,
+      "median_frame_s": 1.163,
+      "overhead_vehicle_hits_of_18": 0,
+      "tile_duplicates_removed": 0,
+      "person": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "vehicle": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 18
+      }
+    },
+    {
+      "name": "full_960",
+      "input_size": 960,
+      "threshold": 0.35,
+      "tiled": false,
+      "load_s": 0.32,
+      "mean_frame_s": 2.019,
+      "median_frame_s": 1.925,
+      "overhead_vehicle_hits_of_18": 0,
+      "tile_duplicates_removed": 0,
+      "person": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "vehicle": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 18
+      }
+    },
+    {
+      "name": "full_640_low_confidence",
+      "input_size": 640,
+      "threshold": 0.15,
+      "tiled": false,
+      "load_s": 0.354,
+      "mean_frame_s": 1.026,
+      "median_frame_s": 1.036,
+      "overhead_vehicle_hits_of_18": 0,
+      "tile_duplicates_removed": 0,
+      "person": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "vehicle": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 18
+      }
+    },
+    {
+      "name": "tiled_640",
+      "input_size": 640,
+      "threshold": 0.35,
+      "tiled": true,
+      "load_s": 0.482,
+      "mean_frame_s": 3.769,
+      "median_frame_s": 3.555,
+      "overhead_vehicle_hits_of_18": 0,
+      "tile_duplicates_removed": 7,
+      "person": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 0
+      },
+      "vehicle": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 18
+      }
+    }
+  ]
+}

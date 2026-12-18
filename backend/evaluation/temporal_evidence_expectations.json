@@ -1,0 +1,18 @@
+{
+  "method": "Separate evidence-supported interpretation of three original fixtures; original labels remain unchanged. An empty frame alone cannot establish physical exit.",
+  "overrides": {
+    "normal": {
+      "events": [["entered", 0], ["exited_zone", 30], ["entered", 30], ["lost_track", 120]],
+      "reason": "n3 has no person observation, so the later empty frame supports track loss rather than a confirmed property exit."
+    },
+    "vehicle_returns": {
+      "visits": 1,
+      "events": [["entered", 0], ["lost_track", 100], ["reappeared", 200], ["lost_track", 300]],
+      "reason": "v3 and v5 are empty; v4 repeats an authored entity hint but has no positive exit evidence before it. A confirmed second visit or returned event is unsupported."
+    },
+    "brief_person": {
+      "events": [["entered", 0], ["lost_track", 100]],
+      "reason": "b2 and b3 have no person observation; b3 establishes a long gap and track loss, not physical exit."
+    }
+  }
+}

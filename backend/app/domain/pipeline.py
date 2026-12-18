@@ -174,15 +174,18 @@ def process(frames: tuple[Frame, ...], rules: Rules = Rules(), *, run_id: str | 
                 tracks[key] = track
                 event("entered", track, frame, [frame.frame_id])
             elif not track.active:
+                recent_return = False
                 if track.exit_confirmed:
-                    track.visit_count = track.visit_count + 1 if frame.timestamp_s - track.last_s <= rules.revisit_window_seconds else 1
+                    # The return window controls the "returned" event, not the run's cumulative visit count.
+                    recent_return = frame.timestamp_s - track.last_s <= rules.revisit_window_seconds
+                    track.visit_count += 1
                 track.active = True
                 track.state = "observed"
                 track.zone, track.zone_start_s, track.zone_first_frame = obs.zone, frame.timestamp_s, frame.frame_id
                 track.incident_keys.clear()
                 track.gap_start_s = None
                 event("entered" if track.exit_confirmed else "reappeared", track, frame, [track.last_frame, frame.frame_id])
-                if track.exit_confirmed and track.visit_count > 1 and track.identity_certain:
+                if track.exit_confirmed and recent_return and track.identity_certain:
                     event("returned", track, frame, [track.first_frame, frame.frame_id])
                 track.exit_confirmed = False
             elif track.zone != obs.zone:

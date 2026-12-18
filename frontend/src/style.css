@@ -30,3 +30,9 @@
 .investigation-case{padding:14px 0;border-top:1px solid #354456}
 .investigation-case strong,.investigation-case small{display:block;margin-bottom:6px}
 .investigation-case p{margin:5px 0;color:#b7c4d1;line-height:1.5}
+.stream-panel, .stream-control { margin-top: 20px; }
+.stream-panel > p, .stream-control > p { color: var(--muted, #a7b3c3); line-height: 1.5; }
+.stream-status, .stream-actions { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin: 16px 0; }
+.stream-status span { color: #a7b3c3; }
+.stream-new { border-left: 3px solid #57c6b5; padding: 9px 12px; background: rgba(87,198,181,.08); }
+.stream-new.alert { border-left-color: #edac58; background: rgba(237,172,88,.09); }

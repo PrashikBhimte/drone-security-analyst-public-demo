@@ -1,0 +1,516 @@
+{
+  "name": "tiled_640",
+  "input_size": 640,
+  "threshold": 0.35,
+  "tiled": true,
+  "load_s": 0.482,
+  "mean_frame_s": 3.769,
+  "median_frame_s": 3.555,
+  "overhead_vehicle_hits_of_18": 0,
+  "tile_duplicates_removed": 7,
+  "counts": {
+    "person": {
+      "tp": 6,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16,
+      "excluded": 6,
+      "precision": 0.75,
+      "recall": 1.0
+    },
+    "vehicle": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 18,
+      "tn": 6,
+      "excluded": 0,
+      "precision": 0.8333333333333334,
+      "recall": 0.21739130434782608
+    }
+  },
+  "predictions": [
+    {
+      "frame_id": "driveway_entry_0000",
+      "presence": {
+        "person": true,
+        "vehicle": false
+      },
+      "detections": [
+        {
+          "class": "person",
+          "confidence": 0.41667,
+          "bbox": [
+            0.46611,
+            0.97023,
+            0.48218,
+            0.99897
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "driveway_entry_0008",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "driveway_entry_0016",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "driveway_entry_0024",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "driveway_entry_0032",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "driveway_entry_0040",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "driveway_overview_0000",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "driveway_overview_0006",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "driveway_overview_0011",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "driveway_overview_0017",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "driveway_overview_0022",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "driveway_overview_0028",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "people_walk_0000",
+      "presence": {
+        "person": true,
+        "vehicle": false
+      },
+      "detections": [
+        {
+          "class": "person",
+          "confidence": 0.88495,
+          "bbox": [
+            0.54235,
+            0.60977,
+            0.57755,
+            0.73165
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.40883,
+          "bbox": [
+            0.54251,
+            0.61159,
+            0.5554,
+            0.7324
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0003",
+      "presence": {
+        "person": true,
+        "vehicle": false
+      },
+      "detections": [
+        {
+          "class": "person",
+          "confidence": 0.89573,
+          "bbox": [
+            0.52946,
+            0.63077,
+            0.55405,
+            0.76631
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.86817,
+          "bbox": [
+            0.55467,
+            0.63435,
+            0.57768,
+            0.7538
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0005",
+      "presence": {
+        "person": true,
+        "vehicle": false
+      },
+      "detections": [
+        {
+          "class": "person",
+          "confidence": 0.86565,
+          "bbox": [
+            0.51735,
+            0.64453,
+            0.54896,
+            0.79031
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0008",
+      "presence": {
+        "person": true,
+        "vehicle": false
+      },
+      "detections": [
+        {
+          "class": "person",
+          "confidence": 0.8886,
+          "bbox": [
+            0.50132,
+            0.6679,
+            0.53432,
+            0.82253
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.87924,
+          "bbox": [
+            0.46353,
+            0.6816,
+            0.49631,
+            0.82134
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0011",
+      "presence": {
+        "person": true,
+        "vehicle": false
+      },
+      "detections": [
+        {
+          "class": "person",
+          "confidence": 0.88476,
+          "bbox": [
+            0.45331,
+            0.6801,
+            0.48572,
+            0.84731
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.882,
+          "bbox": [
+            0.41782,
+            0.69572,
+            0.45421,
+            0.84164
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.43975,
+          "bbox": [
+            0.44453,
+            0.7173,
+            0.45444,
+            0.77887
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "people_walk_0013",
+      "presence": {
+        "person": true,
+        "vehicle": false
+      },
+      "detections": [
+        {
+          "class": "person",
+          "confidence": 0.8805,
+          "bbox": [
+            0.44649,
+            0.68678,
+            0.4816,
+            0.84296
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.83335,
+          "bbox": [
+            0.41442,
+            0.68647,
+            0.44544,
+            0.83305
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "parked_car_0000",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "parked_car_0003",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "parked_car_0007",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "parked_car_0010",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "parked_car_0014",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "parked_car_0017",
+      "presence": {
+        "person": false,
+        "vehicle": false
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "clear_car_0000",
+      "presence": {
+        "person": true,
+        "vehicle": true
+      },
+      "detections": [
+        {
+          "class": "car",
+          "confidence": 0.60985,
+          "bbox": [
+            0.61519,
+            0.41907,
+            0.67318,
+            0.4604
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.58564,
+          "bbox": [
+            0.44852,
+            0.34727,
+            0.46664,
+            0.39168
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "clear_car_0002",
+      "presence": {
+        "person": false,
+        "vehicle": true
+      },
+      "detections": [
+        {
+          "class": "car",
+          "confidence": 0.81472,
+          "bbox": [
+            0.57799,
+            0.3904,
+            0.65062,
+            0.4579
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "clear_car_0004",
+      "presence": {
+        "person": true,
+        "vehicle": true
+      },
+      "detections": [
+        {
+          "class": "car",
+          "confidence": 0.81507,
+          "bbox": [
+            0.52523,
+            0.34658,
+            0.60942,
+            0.44884
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.68551,
+          "bbox": [
+            0.52476,
+            0.34816,
+            0.55547,
+            0.44506
+          ]
+        },
+        {
+          "class": "person",
+          "confidence": 0.54576,
+          "bbox": [
+            0.43566,
+            0.33732,
+            0.45736,
+            0.3844
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "clear_car_0006",
+      "presence": {
+        "person": false,
+        "vehicle": true
+      },
+      "detections": [
+        {
+          "class": "car",
+          "confidence": 0.90557,
+          "bbox": [
+            0.44427,
+            0.27667,
+            0.54474,
+            0.43606
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "clear_car_0007",
+      "presence": {
+        "person": false,
+        "vehicle": true
+      },
+      "detections": [
+        {
+          "class": "car",
+          "confidence": 0.8865,
+          "bbox": [
+            0.31893,
+            0.22453,
+            0.48043,
+            0.42365
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.8043,
+          "bbox": [
+            0.44428,
+            0.22898,
+            0.4828,
+            0.42178
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "clear_car_0009",
+      "presence": {
+        "person": false,
+        "vehicle": true
+      },
+      "detections": [
+        {
+          "class": "car",
+          "confidence": 0.91593,
+          "bbox": [
+            3e-05,
+            0.02281,
+            0.20808,
+            0.40569
+          ]
+        }
+      ]
+    }
+  ]
+}

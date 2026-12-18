@@ -26,6 +26,27 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(result["tracks"][0]["visit_count"], 2)
         self.assertEqual([e["type"] for e in result["events"] if e["type"] == "returned"], ["returned"])
 
+    def test_confirmed_exit_after_midnight_keeps_cumulative_visits(self):
+        # Held-out sequence: positive exit before midnight, re-entry next day after the return window.
+        vehicle = lambda activity: Observation("car", "driveway", activity, "car_midnight")
+        result = process((frame("h1", 86340, [vehicle("present")]),
+                          frame("h2", 86350, [vehicle("exited_property")]),
+                          frame("h3", 90100, [vehicle("present")]),
+                          frame("h4", 90110, [vehicle("present")])))
+        self.assertEqual(result["tracks"][0]["visit_count"], 2)
+        self.assertEqual([(e["type"], e["timestamp_s"]) for e in result["events"]],
+                         [("entered", 86340), ("confirmed_exit", 86350), ("entered", 90100)])
+        self.assertEqual(result["alerts"], [])
+
+    def test_confirmed_exit_short_return_emits_return_once(self):
+        vehicle = lambda activity: Observation("car", "driveway", activity, "car_short")
+        result = process((frame("r1", 0, [vehicle("present")]),
+                          frame("r2", 10, [vehicle("exited_property")]),
+                          frame("r3", 100, [vehicle("present")]),
+                          frame("r4", 110, [vehicle("present")])))
+        self.assertEqual(result["tracks"][0]["visit_count"], 2)
+        self.assertEqual([e["type"] for e in result["events"]].count("returned"), 1)
+
     def test_missing_observation_within_grace_does_not_create_visit(self):
         result = process((frame("a", 0, [person()]), frame("b", 20), frame("c", 40, [person()])))
         self.assertEqual(result["tracks"][0]["visit_count"], 1)

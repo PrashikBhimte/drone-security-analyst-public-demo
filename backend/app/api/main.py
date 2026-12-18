@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sqlite3
 import time
+import uuid
 from collections import deque
 from threading import Lock
 from typing import Literal
@@ -105,6 +106,11 @@ class FrameInput(BaseModel):
 class CustomInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     frames: list[FrameInput] = Field(min_length=1, max_length=200)
+
+
+class StreamStart(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    scenario: str = Field(pattern=r"^[A-Za-z0-9_]{1,64}$")
 
 
 class VideoInput(BaseModel):
@@ -220,6 +226,73 @@ def start_custom(payload: CustomInput, session: str = Depends(owner)):
                          tuple(Observation(**o.model_dump()) for o in f.observations),
                          source="custom", visibility=f.visibility) for f in payload.frames)
     return _run(frames, session, "custom", "user_input")
+
+
+@app.get("/stream-scenarios/{name}/frames")
+def stream_scenario_frames(name: str):
+    try:
+        frames = load_scenario(name)
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(404, "Stream scenario unavailable") from exc
+    if len(frames) > 200:
+        raise HTTPException(422, "Stream scenario exceeds 200 frames")
+    return {"scenario": name, "frames": [{key: value for key, value in asdict(frame).items()
+                                         if key in FrameInput.model_fields} for frame in frames]}
+
+
+@app.post("/streams")
+def create_stream(payload: StreamStart, session: str = Depends(owner)):
+    try:
+        frames = load_scenario(payload.scenario)
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(404, "Stream scenario unavailable") from exc
+    if len(frames) > 200:
+        raise HTTPException(422, "Stream scenario exceeds 200 frames")
+    run_id = uuid.uuid4().hex[:24]
+    store.create_stream(run_id, session, payload.scenario)
+    return {"run_id": run_id, "status": "processing", "total_frames": len(frames),
+            "source_type": "simulated_stream", "source_name": payload.scenario}
+
+
+@app.post("/streams/{run_id}/frames")
+def stream_frame(run_id: str, payload: FrameInput, session: str = Depends(owner)):
+    frame = Frame(payload.frame_id, payload.timestamp_s, payload.description, payload.telemetry,
+                  tuple(Observation(**o.model_dump()) for o in payload.observations),
+                  source="simulated_text", visibility=payload.visibility)
+    started = time.perf_counter()
+    try:
+        update = store.append_stream(run_id, session, frame)
+    except KeyError as exc:
+        raise HTTPException(404, "Stream not found") from exc
+    except ConflictError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    result = update["result"] or {"frames": [], "events": [], "alerts": [], "tracks": []}
+    return {"run_id": run_id, "status": "processing", "duplicate": update["duplicate"],
+            "received_frames": len(result["frames"]), "new_events": update["new_events"],
+            "new_alerts": update["new_alerts"], "entities": result["tracks"],
+            "processing_ms": round((time.perf_counter() - started) * 1000, 2)}
+
+
+@app.post("/streams/{run_id}/complete")
+def complete_stream(run_id: str, session: str = Depends(owner)):
+    try:
+        return store.close_stream(run_id, session)
+    except KeyError as exc:
+        raise HTTPException(404, "Stream not found") from exc
+    except (ConflictError, ValueError) as exc:
+        raise HTTPException(409, str(exc)) from exc
+
+
+@app.post("/streams/{run_id}/cancel")
+def cancel_stream(run_id: str, session: str = Depends(owner)):
+    try:
+        return store.close_stream(run_id, session, cancelled=True)
+    except KeyError as exc:
+        raise HTTPException(404, "Stream not found") from exc
+    except ConflictError as exc:
+        raise HTTPException(409, str(exc)) from exc
 
 
 @app.post("/runs/video")

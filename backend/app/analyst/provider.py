@@ -2,6 +2,7 @@
 
 import json
 import os
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
@@ -24,8 +25,11 @@ class GeminiProvider:
             raise ProviderError("Provider key unavailable")
         body = {"contents": contents,
                 "systemInstruction": {"parts": [{"text": system}]},
-                "tools": [{"functionDeclarations": declarations}],
                 "generationConfig": {"temperature": 0, "maxOutputTokens": 600}}
+        if declarations:
+            body["tools"] = [{"functionDeclarations": declarations}]
+        else:
+            body["generationConfig"]["responseMimeType"] = "application/json"
         request = Request(f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent",
                           data=json.dumps(body).encode(), headers={"Content-Type": "application/json",
                                                                    "x-goog-api-key": self.key}, method="POST")
@@ -34,6 +38,13 @@ class GeminiProvider:
                 payload = json.load(response)
             self.usage.append(payload.get("usageMetadata", {}))
             return payload["candidates"][0]["content"]
-        except Exception as exc:
-            # Never include upstream response bodies, which may contain prompt data.
-            raise ProviderError(f"Provider request failed ({type(exc).__name__})") from None
+        except HTTPError as exc:
+            # Do not read or log upstream bodies: they can echo prompt content.
+            reason = "rate_limit" if exc.code == 429 else "provider_5xx" if exc.code >= 500 else "provider_4xx"
+            raise ProviderError(reason) from None
+        except TimeoutError:
+            raise ProviderError("timeout") from None
+        except URLError:
+            raise ProviderError("network_error") from None
+        except (KeyError, IndexError, TypeError, ValueError):
+            raise ProviderError("malformed_provider_response") from None

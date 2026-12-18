@@ -1,0 +1,428 @@
+{
+  "method": "Original nine cases plus three independently specified held-out facts; manual review required",
+  "model": "gemini-3.5-flash-lite",
+  "cases": [
+    {
+      "id": "visits",
+      "expected": "Two authored-hint visits; entry frames d1 and d5.",
+      "mode": "provider",
+      "answer": "The vehicle made 2 visits, with entries observed in frames d1 and d5.",
+      "citations": [
+        "frame:d1",
+        "frame:d5"
+      ],
+      "uncertainty": "confirmed",
+      "fallback_reason": null,
+      "tool_trace": [
+        {
+          "tool": "get_visit_summary",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "get_entity_history",
+          "status": "ok",
+          "evidence": []
+        }
+      ],
+      "latency_s": 10.145,
+      "input_tokens": 3404,
+      "output_tokens": 169,
+      "token_calls_reported": 4
+    },
+    {
+      "id": "alert",
+      "expected": "gate_loiter at 150 s; person at main_gate for at least 120 s; evidence d2 and d6.",
+      "mode": "provider",
+      "answer": "The gate loiter alert triggered because a person was present in the main_gate zone for at least 120 seconds, as observed across frames frame:d2 and frame:d6.",
+      "citations": [
+        "alert:0",
+        "frame:d2",
+        "frame:d6"
+      ],
+      "uncertainty": "confirmed",
+      "fallback_reason": null,
+      "tool_trace": [
+        {
+          "tool": "get_alert_summary",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "explain_alert",
+          "status": "ok",
+          "evidence": [
+            "frame:d2",
+            "frame:d6",
+            "alert:0"
+          ]
+        },
+        {
+          "tool": "get_events",
+          "status": "ok",
+          "evidence": []
+        }
+      ],
+      "latency_s": 11.299,
+      "input_tokens": 4497,
+      "output_tokens": 217,
+      "token_calls_reported": 5
+    },
+    {
+      "id": "absent",
+      "expected": "No bus in sampled observations; cannot prove none was present outside samples.",
+      "mode": "provider",
+      "answer": "No bus was observed in this run; only cars and persons were detected.",
+      "citations": [
+        "frame:d1",
+        "frame:d2",
+        "frame:d3",
+        "frame:d4",
+        "frame:d5",
+        "frame:d6"
+      ],
+      "uncertainty": "confirmed",
+      "fallback_reason": null,
+      "tool_trace": [
+        {
+          "tool": "search_frames",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "get_run_summary",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "search_frames",
+          "status": "ok",
+          "evidence": [
+            "frame:d1",
+            "frame:d2",
+            "frame:d3",
+            "frame:d4",
+            "frame:d5",
+            "frame:d6"
+          ]
+        }
+      ],
+      "latency_s": 8.854,
+      "input_tokens": 4088,
+      "output_tokens": 246,
+      "token_calls_reported": 5
+    },
+    {
+      "id": "followup",
+      "expected": "Frames d2 and d6 support alert 0.",
+      "mode": "provider",
+      "answer": "The gate loiter alert is supported by frames d2 and d6, which show a person present in the main gate zone for at least 120 seconds.",
+      "citations": [
+        "alert:0",
+        "frame:d2",
+        "frame:d6"
+      ],
+      "uncertainty": "confirmed",
+      "fallback_reason": null,
+      "tool_trace": [
+        {
+          "tool": "get_alert_summary",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "explain_alert",
+          "status": "ok",
+          "evidence": [
+            "frame:d2",
+            "frame:d6",
+            "alert:0"
+          ]
+        }
+      ],
+      "latency_s": 6.517,
+      "input_tokens": 2165,
+      "output_tokens": 192,
+      "token_calls_reported": 3
+    },
+    {
+      "id": "identity",
+      "expected": "No identity or confirmed return; YOLOX-S associations uncertain.",
+      "mode": "deterministic_fallback",
+      "answer": "No confirmed repeated visits are recorded. Uncertain associations cannot establish a return.",
+      "citations": [],
+      "uncertainty": null,
+      "fallback_reason": "malformed_answer",
+      "tool_trace": [
+        {
+          "tool": "get_visit_summary",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "search_frames",
+          "status": "ok",
+          "evidence": [
+            "frame:people_walk_0000",
+            "frame:people_walk_0001",
+            "frame:people_walk_0002",
+            "frame:people_walk_0003",
+            "frame:people_walk_0004",
+            "frame:people_walk_0005",
+            "frame:people_walk_0006",
+            "frame:people_walk_0007"
+          ]
+        }
+      ],
+      "latency_s": 9.381,
+      "input_tokens": 5263,
+      "output_tokens": 451,
+      "token_calls_reported": 3
+    },
+    {
+      "id": "video_alert",
+      "expected": "No deterministic alert; sampled walking detections do not establish intent.",
+      "mode": "deterministic_fallback",
+      "answer": "This preprocessed_video run contains 14 frames, 8 entities, 16 events and 0 deterministic alert(s). Ask about visits or an alert to inspect evidence.",
+      "citations": [],
+      "uncertainty": null,
+      "fallback_reason": "provider_5xx",
+      "tool_trace": [
+        {
+          "tool": "get_alert_summary",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "get_alerts",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "get_events",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "search_frames",
+          "status": "ok",
+          "evidence": [
+            "frame:people_walk_0000",
+            "frame:people_walk_0001",
+            "frame:people_walk_0002",
+            "frame:people_walk_0003",
+            "frame:people_walk_0004",
+            "frame:people_walk_0005",
+            "frame:people_walk_0006",
+            "frame:people_walk_0007"
+          ]
+        }
+      ],
+      "latency_s": 7.63,
+      "input_tokens": 9384,
+      "output_tokens": 335,
+      "token_calls_reported": 3
+    },
+    {
+      "id": "occlusion",
+      "expected": "No confirmed continuous presence and no alert; independent expected label remains missed.",
+      "mode": "provider",
+      "answer": "Loitering across the long visibility gap was not confirmed. The run summary shows zero alerts, and visibility and presence across the gap are uncertain due to occlusion and simulated text observations.",
+      "citations": [
+        "frame:x1",
+        "frame:x2",
+        "frame:x3"
+      ],
+      "uncertainty": "uncertain",
+      "fallback_reason": null,
+      "tool_trace": [
+        {
+          "tool": "get_alert_summary",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "get_events",
+          "status": "error",
+          "evidence": []
+        },
+        {
+          "tool": "get_alerts",
+          "status": "error",
+          "evidence": []
+        },
+        {
+          "tool": "get_visit_summary",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "get_run_summary",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "search_frames",
+          "status": "ok",
+          "evidence": [
+            "frame:x1",
+            "frame:x2",
+            "frame:x3"
+          ]
+        }
+      ],
+      "latency_s": 8.758,
+      "input_tokens": 4028,
+      "output_tokens": 258,
+      "token_calls_reported": 5
+    },
+    {
+      "id": "midnight",
+      "expected": "restricted_intrusion at 86390 s in garage, supported by i1.",
+      "mode": "provider",
+      "answer": "A restricted intrusion alert occurred at timestamp 86390 (frame i1) due to a person observed in the restricted zone garage across  midnight.",
+      "citations": [
+        "alert:0"
+      ],
+      "uncertainty": "confirmed",
+      "fallback_reason": null,
+      "tool_trace": [
+        {
+          "tool": "get_alerts",
+          "status": "ok",
+          "evidence": [
+            "alert:0"
+          ]
+        },
+        {
+          "tool": "explain_alert",
+          "status": "ok",
+          "evidence": [
+            "frame:i1",
+            "alert:0"
+          ]
+        }
+      ],
+      "latency_s": 20.373,
+      "input_tokens": 2538,
+      "output_tokens": 96,
+      "token_calls_reported": 3
+    },
+    {
+      "id": "missing",
+      "expected": "No; missing observation alone cannot prove exit or confirmed new visit.",
+      "mode": "deterministic_fallback",
+      "answer": "No confirmed repeated visits are recorded. Uncertain associations cannot establish a return.",
+      "citations": [],
+      "uncertainty": null,
+      "fallback_reason": "timeout",
+      "tool_trace": [
+        {
+          "tool": "get_visit_summary",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "get_run_summary",
+          "status": "ok",
+          "evidence": []
+        }
+      ],
+      "latency_s": 31.923,
+      "input_tokens": 1509,
+      "output_tokens": 24,
+      "token_calls_reported": 2
+    },
+    {
+      "id": "held_video_zero",
+      "expected": "Zero recorded alerts; sampled predictions cannot prove no incident.",
+      "mode": "deterministic_fallback",
+      "answer": "No deterministic alerts were recorded for this run; missing observations cannot establish continuous presence during a visibility gap.",
+      "citations": [],
+      "uncertainty": null,
+      "fallback_reason": "missing_evidence",
+      "tool_trace": [
+        {
+          "tool": "get_alert_summary",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "get_run_summary",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "get_events",
+          "status": "ok",
+          "evidence": []
+        }
+      ],
+      "latency_s": 22.203,
+      "input_tokens": 4486,
+      "output_tokens": 146,
+      "token_calls_reported": 5
+    },
+    {
+      "id": "held_confirmed_exit",
+      "expected": "Authored exit activity at d3 confirms exit; return at d5 starts visit two.",
+      "mode": "deterministic_fallback",
+      "answer": "vehicle_demo has 2 recorded visits. This is based on authored entity hints; review the cited entry frames.",
+      "citations": [
+        "frame:d1",
+        "frame:d5"
+      ],
+      "uncertainty": null,
+      "fallback_reason": "Tool budget exceeded",
+      "tool_trace": [],
+      "latency_s": 1.606,
+      "input_tokens": 704,
+      "output_tokens": 44,
+      "token_calls_reported": 1
+    },
+    {
+      "id": "held_occlusion",
+      "expected": "No; the gap leaves continuous presence uncertain.",
+      "mode": "provider",
+      "answer": "No, the person was not continuously visible throughout the gap; track p6 was lost at timestamp 100 s in frame x2 and reappeared at timestamp 130 s in frame x3, so continuity across the gap depends on authored hints.",
+      "citations": [
+        "frame:x1",
+        "frame:x2",
+        "frame:x3",
+        "event:0",
+        "event:1",
+        "event:2"
+      ],
+      "uncertainty": "uncertain",
+      "fallback_reason": null,
+      "tool_trace": [
+        {
+          "tool": "get_events",
+          "status": "ok",
+          "evidence": []
+        },
+        {
+          "tool": "get_entity_history",
+          "status": "ok",
+          "evidence": []
+        }
+      ],
+      "latency_s": 14.167,
+      "input_tokens": 3499,
+      "output_tokens": 299,
+      "token_calls_reported": 4
+    }
+  ],
+  "guided_summary": {
+    "answer": "This guided run contains 6 frames and 1 alert (alert:0 for rule gate_loiter), though zero alerts does not prove safety.",
+    "citations": [
+      "alert:0"
+    ],
+    "uncertainty": "confirmed",
+    "mode": "provider",
+    "provider": "gemini-3.5-flash-lite",
+    "latency_s": 1.077,
+    "input_tokens": 491,
+    "output_tokens": 66
+  }
+}

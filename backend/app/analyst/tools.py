@@ -36,6 +36,7 @@ SCHEMAS = {
     "search_frames": FrameSearch, "get_entity_history": EntityQuery,
     "get_events": Page, "get_alerts": Page, "explain_alert": AlertQuery,
     "get_run_summary": Empty, "get_run_metadata": Empty,
+    "get_visit_summary": Empty, "get_alert_summary": Empty,
 }
 
 DESCRIPTIONS = {
@@ -46,6 +47,8 @@ DESCRIPTIONS = {
     "explain_alert": "Get one deterministic alert and its supporting frames.",
     "get_run_summary": "Get counts and high-level run facts.",
     "get_run_metadata": "Get source type, source name, status and provenance.",
+    "get_visit_summary": "Authoritative visit counts per track, identity certainty, and entry evidence. Missing detections alone do not prove exits or new visits.",
+    "get_alert_summary": "Authoritative alert counts and rule outcomes with alert ordinals and evidence frame IDs. Zero alerts does not prove no incident.",
 }
 
 
@@ -59,7 +62,7 @@ def declarations():
         "get_events": {"limit": integer, "offset": integer},
         "get_alerts": {"limit": integer, "offset": integer},
         "explain_alert": {"ordinal": integer},
-        "get_run_summary": {}, "get_run_metadata": {},
+        "get_run_summary": {}, "get_run_metadata": {}, "get_visit_summary": {}, "get_alert_summary": {},
     }
     return [{"name": name, "description": DESCRIPTIONS[name],
              "parameters": {"type": "object", "properties": props[name],
@@ -97,6 +100,18 @@ class RunTools:
         if name == "get_run_summary":
             return {"frames": len(frames), "entities": len(tracks), "events": len(events), "alerts": len(alerts),
                     "source_type": self.run.get("source_type"), "source_name": self.run.get("source_name")}
+        if name == "get_visit_summary":
+            return {"tracks": [{"entity_key": t["key"], "object_type": t["object_type"],
+                     "visit_count": t["visit_count"], "identity_certain": t.get("identity_certain", False),
+                     "state": t.get("state"), "entry_frames": [e["evidence_frames"][-1] for e in events
+                     if e.get("entity") == t["key"] and e.get("type") == "entered" and e.get("evidence_frames")][:20]}
+                     for t in tracks[:20]], "note": "Authored hints support scenario continuity; uncertain video associations do not confirm personal identity or a return."}
+        if name == "get_alert_summary":
+            return {"count": len(alerts), "alerts": [{"ordinal": i, "rule_id": a["rule_id"],
+                    "severity": a["severity"], "timestamp_s": a["timestamp_s"],
+                    "evidence_frames": a["evidence_frames"], "evidence_status": a.get("evidence_status")}
+                    for i, a in enumerate(alerts[:20])],
+                    "note": "No recorded rule alert does not establish that no real-world incident occurred."}
         if name == "get_entity_history":
             track = next((t for t in tracks if t["key"] == arg.entity_key), None)
             observed = []
